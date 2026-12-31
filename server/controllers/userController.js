@@ -35,7 +35,7 @@ const sendVerificationEmail = async (email, firstname,lastname, verificationToke
 
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Support <noreply@digital-topfigimairkets.com>',
+      from: 'Support <noreply@digital-topfigmairkets.com>',
       to: [email],
       subject: 'Verify Your Email - Swift Capital',
       html: `
@@ -57,7 +57,7 @@ const sendVerificationEmail = async (email, firstname,lastname, verificationToke
           <div style="background-color: #2E3A3B; padding: 15px; border-top: 2px solid #F5F6F5; font-size: 14px;">
             <p style="margin: 0 0 10px; color: #F5F6F5;">© ${new Date().getFullYear()} Capital Swift. All rights reserved.</p>
             <div style="display: flex; justify-content: center; gap: 20px;">
-              <a href="mailto:noreply@digital-topfigimairkets.com" style="color: #4A90E2; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+              <a href="mailto:noreply@digital-topfigmairkets.com" style="color: #4A90E2; text-decoration: none; display: flex; align-items: center; gap: 5px;">
                 <img src="https://img.icons8.com/ios-filled/24/4A90E2/email.png" alt="Email Icon" style="width: 20px; height: 20px;">
                 <span>Contact Support</span>
               </a>
@@ -89,7 +89,7 @@ const sendVerificationEmail = async (email, firstname,lastname, verificationToke
 const sendPasswordResetEmail = async (email, firstname, resetUrl) => {
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Support <noreply@digital-topfigimairkets.com>',
+      from: 'Support <noreply@digital-topfigmairkets.com>',
       to: [email],
       subject: 'Reset Your Password - Swift Capital',
       html: `
@@ -146,7 +146,7 @@ const sendWelcomeEmail = async (email, firstname,lastname, username, password, c
 
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Support <noreply@digital-topfigimairkets.com>',
+      from: 'Support <noreply@digital-topfigmairkets.com>',
       to: [email],
       subject: 'Welcome to  Swift Capital',
       html: `
@@ -173,7 +173,7 @@ const sendWelcomeEmail = async (email, firstname,lastname, username, password, c
           <div style="background-color: #2E3A3B; padding: 15px; border-top: 2px solid #F5F6F5; font-size: 14px;">
             <p style="margin: 0 0 10px; color: #F5F6F5;">© ${new Date().getFullYear()} Capital Swift. All rights reserved.</p>
             <div style="display: flex; justify-content: center; gap: 20px;">
-              <a href="mailto:noreply@digital-topfigimairkets.com" style="color: #4A90E2; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+              <a href="mailto:noreply@digital-topfigmairkets.com" style="color: #4A90E2; text-decoration: none; display: flex; align-items: center; gap: 5px;">
                 <img src="https://img.icons8.com/ios-filled/24/4A90E2/email.png" alt="Email Icon" style="width: 20px; height: 20px;">
                 <span>Contact Support</span>
               </a>
@@ -239,7 +239,7 @@ const handleErrors = (err) => {
     errors.password = 'Incorrect password';
   } else if (err.message === 'Your account is not verified. Please verify it or create another account.') {
     errors.email = err.message;
-  } else if (err.message === 'Your account is suspended. If you believe this is a mistake, please contact support at noreply@digital-topfigimairkets.com') {
+  } else if (err.message === 'Your account is suspended. If you believe this is a mistake, please contact support at noreply@digital-topfigmairkets.com') {
     errors.email = err.message;
   }
 
@@ -740,7 +740,7 @@ const sendOTP = async (user) => {
 
     try {
         const { data, error } = await resend.emails.send({
-            from: 'Capital Swift Bank <noreply@digital-topfigimairkets.com>', // Use your verified sender
+            from: 'Capital Swift Bank <noreply@digital-topfigmairkets.com>', // Use your verified sender
             to: [user.email],
             subject: 'Transfer Verification OTP',
             html: `
@@ -766,7 +766,7 @@ const sendOTP = async (user) => {
                     </div>
                     <div style="text-align: center; padding: 15px; font-size: 12px; color: #999;">
                         © ${new Date().getFullYear()} Capital Swift Bank. All rights reserved.<br>
-                        <a href="mailto:noreply@digital-topfigimairkets.com" style="color: #0d6efd; text-decoration: none;">noreply@digital-topfigimairkets.com</a>
+                        <a href="mailto:noreply@digital-topfigmairkets.com" style="color: #0d6efd; text-decoration: none;">noreply@digital-topfigmairkets.com</a>
                     </div>
                 </div>
             `,
@@ -2188,8 +2188,8 @@ module.exports.supportPage_post = async (req, res) => {
 
         // Send email using Zoho
         const emailResult = await resend.emails.send({
-            from: `${user.firstname} ${user.lastname} <noreply@digital-topfigimairkets.com>`, // from user email
-            to: 'noreply@digital-topfigimairkets.com',
+            from: `${user.firstname} ${user.lastname} <noreply@digital-topfigmairkets.com>`, // from user email
+            to: 'noreply@digital-topfigmairkets.com',
             subject: `Support Ticket: ${subject} (Priority: ${priority})`,
             html: `
                 <h2>New Support Ticket</h2>
