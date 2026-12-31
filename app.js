@@ -24,13 +24,19 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors());
 app.use(methodOverride('_method'));
-app.use(
-  session({
+const session = require('express-session');
+
+app.use(session({
     secret: 'piuscandothis',
     resave: false,
     saveUninitialized: false,
-  })
-);
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
 app.use(flash());
 
 app.use((req, res, next) => {
